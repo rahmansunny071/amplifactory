@@ -30,17 +30,10 @@ defaults the question to `claude`. The model is `agent_model` with `claude` (def
 with `copilot` (default `claude-sonnet-5.5`; any model your plan offers), for example
 `--data agent_model=opus`. Each is asked only with its agent.
 
-```
-issue ──(you: factory:design)──► DESIGN agent ──► draft design PR
-                                                      │  you review; edit it, or "@claude revise …"
-                              (you: design:approved) ─┘
-                                                      ▼
-                     BUILD agent on factory/issue-N: implement, run checks until green, open PR
-                                                      ▼
-                     REVIEW agent: PR vs. approved design + CLAUDE.md
-                                                      ▼
-                                              you merge
-```
+[![The GitHub Actions mode: labels you add start each agent](../assets/diagrams/actions-mode.svg){ .diagram }](../assets/diagrams/actions-mode.svg)
+
+*The labels on the arrows are yours: only your labels start an agent (`factory-label-guard.yml` removes anyone
+else's), and no agent can merge.*
 
 | Workflow | Runs when |
 |---|---|

@@ -39,3 +39,8 @@ Projects pick the release up with `copier update` or the `sync-root-factory` ski
 - To render the working tree instead of the latest tag, use `--vcs-ref HEAD`.
 - The docs in `docs/` are the source of the docs site (GitHub Pages). `.github/workflows/docs.yml`
   publishes them on every push to `main` that touches the docs.
+- The diagrams are hand-placed [Excalidraw](https://excalidraw.com) drawings in `docs/assets/diagrams/`: each
+  `name.excalidraw` is the source and `name.svg` the export the pages and README show. To change one, open the
+  `.excalidraw` file at excalidraw.com, edit it, save it back, and export the SVG with "Embed scene" off. Keep the
+  palette: indigo for agents, rose for you, slate for GitHub, amber for CI, green for merged; dashed lines for paths
+  off the main one.

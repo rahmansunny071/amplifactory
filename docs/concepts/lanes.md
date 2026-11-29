@@ -8,12 +8,18 @@ description: "How work is shaped: lanes are parent issues whose native sub-issue
 A **lane** is a feature one builder can carry from start to finish: a parent issue labelled `lane`, whose **native
 sub-issues, in order**, are the lane's issues.
 
-```
-Lane A: STS end-to-end (P0)      #4 ──► #6
-Lane B: ConvoMem datasets (P1)   #5 ──► #8 ──► #9
-Lane C: OpenRouter traces (P2)   #7
-Lane D: Hardening (P3)           #17 ──► #18 ──► … ──► #25     (blocked by lane A)
-```
+The example below is the first plan of [pensieve-traces](https://github.com/rahmansunny071/pensieve-traces), the first
+project built with amplifactory. It turns coding-agent session traces into shareable trace formats (Hugging Face STS,
+OpenRouter Broadcast) and ConvoMem-style memory datasets. The brainstorm produced four lanes
+([A #30](https://github.com/rahmansunny071/pensieve-traces/issues/30), [B #31](https://github.com/rahmansunny071/pensieve-traces/issues/31),
+[C #32](https://github.com/rahmansunny071/pensieve-traces/issues/32), [D #33](https://github.com/rahmansunny071/pensieve-traces/issues/33)):
+the STS writer is the main path, and hardening waits for it.
+
+[![Four lanes of pensieve-traces, each with its current issue](../assets/diagrams/lanes.svg){ .diagram }](../assets/diagrams/lanes.svg)
+
+*Each lane is a parent issue; its sub-issues run in order. Indigo: each lane's current issue. Lane D is blocked by
+lane A, so it starts when `#6` merges. By default one lane runs at a time, highest priority first. Lanes grow as the
+work goes: lane B later gained two more builder issues, and later lanes (E to H) followed.*
 
 ## The rules
 

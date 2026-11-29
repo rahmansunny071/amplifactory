@@ -15,52 +15,9 @@ orchestrator merges when every gate passes. When it needs you, it asks on the PR
 It's a [Copier](https://copier.readthedocs.io/) template: one command creates a repo with the rules, the `factory`
 skill, CI, labels, branch protection and a Project board. `copier update` brings in later releases.
 
-```mermaid
-%%{init: {"themeCSS": ".node.you .nodeLabel, .node.you .nodeLabel p, .node.agent .nodeLabel, .node.agent .nodeLabel p, .node.gh .nodeLabel, .node.gh .nodeLabel p, .node.done .nodeLabel, .node.done .nodeLabel p { color: #fff !important; } .node.ci .nodeLabel, .node.ci .nodeLabel p { color: #1F1300 !important; } .flowchart-link { stroke: var(--md-mermaid-edge-color) !important; } .marker { fill: var(--md-mermaid-edge-color) !important; stroke: var(--md-mermaid-edge-color) !important; } .edgeLabel, .edgeLabel p { background-color: var(--md-mermaid-label-bg-color) !important; color: var(--md-mermaid-label-fg-color) !important; } .cluster-label .nodeLabel, .cluster-label p { color: var(--md-mermaid-label-fg-color) !important; }"}}%%
-flowchart LR
-    you(["<b>You</b><br/>idea, answers, final say"]):::you
-    orch["<b>Orchestrator</b><br/>your Copilot or Claude session"]:::agent
-    lanes["<b>Lanes P0–P3</b><br/>ordered issues"]:::gh
+[![The factory: you, the orchestrator, lanes, and what happens to each issue](assets/diagrams/overview.svg){ .diagram }](assets/diagrams/overview.svg)
 
-    you -->|"idea"| orch
-    orch -->|"brainstorm"| lanes
-    lanes -->|"you confirm<br/>once per lane"| builder
-
-    subgraph issue["Per issue, in order"]
-        direction LR
-        builder["<b>Builder</b><br/>plan, build, fix"]:::agent
-        pr["<b>Pull request</b><br/>with a Handoff"]:::gh
-        reviewer["<b>Fresh reviewer</b><br/>blocker, improvement,<br/>question comments"]:::agent
-        actions["<b>GitHub Actions</b><br/>queues ci.yml jobs"]:::gh
-        pool["<b>Runner pool</b><br/>on your Mac, one<br/>fresh runner per job"]:::ci
-        gates["<b>13 gates</b><br/>CI green, no blockers,<br/>Handoff, docs"]:::agent
-        merge(["<b>Merge</b>"]):::done
-
-        builder -->|"opens"| pr
-        pr --> reviewer
-        reviewer -->|"blockers"| builder
-        pr -->|"pull_request"| actions
-        actions -->|"self-hosted"| pool
-        pool -->|"checks"| pr
-        pr --> gates
-        gates -->|"all pass"| merge
-    end
-
-    needs["<b>Needs you?</b><br/>question inline on the PR;<br/>the lane pauses, others continue"]:::you
-    builder -.->|"decision only you can make"| needs
-    gates -.->|"not sure, or a gate fails"| needs
-    needs -.->|"you answer, say resume"| orch
-    merge -.->|"next issue"| builder
-
-    classDef you fill:#00796B,stroke:#004D40,color:#fff,stroke-width:2px
-    classDef agent fill:#5C5CE0,stroke:#3D3DB8,color:#fff
-    classDef gh fill:#57606A,stroke:#30363D,color:#fff
-    classDef ci fill:#F59E0B,stroke:#B45309,color:#1F1300,stroke-width:2px
-    classDef done fill:#1A7F4B,stroke:#0F5132,color:#fff
-    style issue fill:none,stroke:#00796B,stroke-width:2px,stroke-dasharray:6 4
-```
-
-*Blue: agents. Grey: GitHub. Amber: CI on the runner pool on your Mac. Teal: you. Dotted lines: when it needs you, and the next issue.*
+*Indigo: agents. Slate: GitHub. Amber: CI, on GitHub's runners by default or on your Mac's [runner pool](concepts/local-ci.md). Rose: you. Green: merged. Dashed lines: what happens off the main path.*
 
 ## Get started
 
