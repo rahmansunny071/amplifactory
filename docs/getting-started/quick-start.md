@@ -1,16 +1,16 @@
 ---
 title: "Quick start"
-description: "From nothing to a merged PR with CI on your Mac's runner pool: create a private project from the template, bootstrap it, plan one small CLI into issues and run the factory."
+description: "From nothing to a merged PR: create a private project from the template, bootstrap it, plan one small CLI into issues and run the factory. CI runs on GitHub's hosted runners; a runner pool on your Mac is an optional extra."
 ---
 
 # Quick start
 
-You'll create a private project from amplifactory, put its CI on your Mac's runner pool, turn one small idea
-into issues and let the factory take them to merged PRs. The example is **slugify**, a CLI that turns a title into a
-URL slug. It's offline, stdlib only and has trivial tests. It takes about 20 minutes plus the factory's run time.
+You'll create a private project from amplifactory, turn one small idea into issues and let the factory take them to
+merged PRs, with CI on GitHub's hosted runners. The example is **slugify**, a CLI that turns a title into a URL slug.
+It's offline, stdlib only and has trivial tests. It takes about 15 minutes plus the factory's run time.
 
-The commands and output below are from a real run of this path on macOS with a GitHub Enterprise Managed User (EMU) account, where hosted runners are off.
-Names are swapped for `slugify-demo`.
+The commands and output below are from a real run on macOS, with names swapped for `slugify-demo`. That run used the
+optional runner pool for CI; with hosted runners, only where CI runs is different.
 
 ## 0. Check your tools
 
@@ -22,9 +22,8 @@ gh auth status             # logged in to github.com
 copilot --version          # GitHub Copilot CLI (or use the Copilot app)
 ```
 
-!!! note "Where GitHub-hosted runners are off"
-    That is the case for EMU personal repos. CI then needs the [runner pool](../concepts/local-ci.md) on your
-    Mac. Step 4 sets it up from inside Copilot. If your account has hosted runners, skip step 4: CI runs on `ubuntu-latest`.
+Prefer Claude Code? Run `claude` wherever this page runs `copilot`; everything else is the same
+([Copilot and Claude Code](../guides/copilot-and-claude.md)).
 
 ## 1. Generate the project
 
@@ -89,31 +88,17 @@ Protect main active
 If bootstrap warns that it couldn't create the ruleset, `main` is unprotected: see
 [Troubleshooting](../reference/troubleshooting.md).
 
-## 4. Start Copilot and set CI up on the pool
+## 4. Start a session
 
 ```bash
 copilot       # in slugify-demo; /model should show claude-opus-5.5, the orchestrator in CLAUDE.md
 ```
 
-Say **`set up CI runners`**. The `factory-ci` skill sets up the pool (it is opt-in; "run the factory" only checks
-it afterwards). It asks before each step: the repo setting for Actions, how many jobs
-may run at once, installing the pool's login service (once per Mac), pointing this repo at it, and one smoke-test CI
-run. Details: [Local CI setup](../guides/local-ci-setup.md).
+CI runs on GitHub's hosted runners (`ubuntu-latest`); there's nothing to set up.
 
-Check it from a normal terminal:
-
-```bash
-gh variable list -R <you>/slugify-demo
-python3 .claude/skills/factory-ci/scripts/setup.py doctor --repo <you>/slugify-demo
-```
-
-```text
-FACTORY_RUNNER  local
-ok: FACTORY_RUNNER is local
-ok: the pool serves this repo
-ok: actions/runner 2.338.2 installed
-ok: the pool is up (0/8 busy)
-```
+!!! note "Are GitHub-hosted runners off for your account?"
+    That's the case for EMU personal repos, among others: CI runs never start. Do the
+    [optional step: CI on your Mac](#optional-ci-on-your-mac) first, then come back here.
 
 ## 5. Brainstorm into lanes
 
@@ -135,8 +120,6 @@ python3 .claude/skills/factory/scripts/queue.py
 Lanes in parallel: 1
 Work now: lane #2 → #3 (ready)
 Paused, waiting on the maintainer: none
-
-CI pool: up, 0/8 busy, 0 queued
 ```
 
 Lane #2 holds #3, "Define and test the title-to-slug conversion contract", then #4, "Expose title-to-slug conversion
@@ -147,7 +130,7 @@ through the CLI". See [Lanes and priorities](../concepts/lanes.md).
 > run the factory
 
 For each issue, in order: a builder writes the plan and opens a **draft PR** from `local/issue-N`, then builds and marks
-it ready. CI runs **on the pool** while a fresh reviewer comments inline. The builder fixes the blockers, and the
+it ready. CI runs while a fresh reviewer comments inline. The builder fixes the blockers, and the
 orchestrator merges when every [gate](../reference/gates.md) passes. Watch from a second terminal:
 
 ```bash
@@ -196,6 +179,34 @@ PR) and not your project's code, say it **when it happens**:
 The `factory-lesson` skill drafts an issue, checks it for private data, asks you once and files it with the `lesson`
 label in `rahmansunny071/amplifactory` (the template's repo), never in your own project. A later release fixes it, and
 `sync-root-factory` brings the fix into your project. See [Lessons](../concepts/lessons.md).
+
+## Optional: CI on your Mac
+
+Skip this unless GitHub-hosted runners are off for your account. The **runner pool** runs CI on your Mac
+instead: one pool per Mac, serving every factory repo on it, with a fresh runner for each job. See
+[Local CI](../concepts/local-ci.md).
+
+In the Copilot session from step 4, say **`set up CI runners`**. The `factory-ci` skill asks before each step: the
+repo setting for Actions, how many jobs may run at once, installing the pool's login service (once per Mac),
+pointing this repo at it, and one smoke-test CI run. Details: [Local CI setup](../guides/local-ci-setup.md).
+
+Check it from a normal terminal:
+
+```bash
+gh variable list -R <you>/slugify-demo
+python3 .claude/skills/factory-ci/scripts/setup.py doctor --repo <you>/slugify-demo
+```
+
+```text
+FACTORY_RUNNER  local
+ok: FACTORY_RUNNER is local
+ok: the pool serves this repo
+ok: actions/runner 2.338.2 installed
+ok: the pool is up (0/8 busy)
+```
+
+From then on `queue.py` ends with a line such as `CI pool: up, 0/8 busy, 0 queued`, and "run the factory" checks
+the pool before it starts.
 
 ## Next
 

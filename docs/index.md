@@ -19,6 +19,25 @@ skill, CI, labels, branch protection and a Project board. `copier update` brings
 
 *Indigo: agents. Slate: GitHub. Amber: CI, on GitHub's runners by default or on your Mac's [runner pool](concepts/local-ci.md). Rose: you. Green: merged. Dashed lines: what happens off the main path.*
 
+## Why amplifactory
+
+amplifactory began as a way to pursue personal projects with coding agents and still trust what they ship. Agents
+write code fast, but speed only counts when the result is reliable, so every change goes through an issue, a plan,
+CI and tests, and a fresh review before it merges. The aim was velocity, and a recipe that works the same way in
+every project: each repo generated from the template gets the same rules, skill, CI and gates, and a fix to the
+factory reaches all of them. [pensieve-traces](https://github.com/rahmansunny071/pensieve-traces) was the first
+project built this way.
+
+Five principles shape the factory. All of them came out of real runs:
+
+| Principle | In practice |
+|---|---|
+| **Urgency over completeness** | Until the first release, only [blockers](concepts/pipeline.md#urgency-triage) are fixed inside a PR. Everything else becomes an `improvement` issue, so the main path works end to end first. |
+| **Don't pay for context twice** | The builder that plans an issue also builds it and fixes the review's blockers. Only reviewers start fresh, and a replacement agent starts from the PR's Handoff, not from scratch. |
+| **Flag and continue** | A decision only you can make goes on the PR as a question with options and a recommendation. Only that lane pauses; the run goes on. See [Flag and continue](concepts/flag-and-continue.md). |
+| **Lanes give the work its shape** | Work is lanes of ordered issues, ranked `P0`–`P3` and linked by "blocked by", so the order is explicit and visible on GitHub. See [Lanes](concepts/lanes.md). |
+| **Proposals become issues** | Follow-ups the agent suggests become issues in the queue, not quick fixes slipped into a session. See [Proposals become issues](concepts/lanes.md#proposals-become-issues). |
+
 ## Get started
 
 <div class="grid cards" markdown>
@@ -27,7 +46,7 @@ skill, CI, labels, branch protection and a Project board. `copier update` brings
 
     ---
 
-    One small CLI, from `copier copy` of the template to a merged PR with CI on your Mac's runner pool.
+    One small CLI, from `copier copy` of the template to merged PRs, with CI on GitHub's hosted runners.
 
     [:octicons-arrow-right-24: Quick start](getting-started/quick-start.md)
 
