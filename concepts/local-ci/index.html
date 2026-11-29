@@ -1711,30 +1711,7 @@ set <code>FACTORY_RUNNER=local</code>, and "run the factory" then checks the poo
 </tbody>
 </table>
 <h2 id="how-a-job-reaches-the-pool">How a job reaches the pool<a class="headerlink" href="#how-a-job-reaches-the-pool" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>%%{init: {"themeCSS": ".node.you .nodeLabel, .node.you .nodeLabel p, .node.agent .nodeLabel, .node.agent .nodeLabel p, .node.gh .nodeLabel, .node.gh .nodeLabel p, .node.done .nodeLabel, .node.done .nodeLabel p { color: #fff !important; } .node.ci .nodeLabel, .node.ci .nodeLabel p { color: #1F1300 !important; } .flowchart-link { stroke: var(--md-mermaid-edge-color) !important; } .marker { fill: var(--md-mermaid-edge-color) !important; stroke: var(--md-mermaid-edge-color) !important; } .edgeLabel, .edgeLabel p { background-color: var(--md-mermaid-label-bg-color) !important; color: var(--md-mermaid-label-fg-color) !important; } .cluster-label .nodeLabel, .cluster-label p { color: var(--md-mermaid-label-fg-color) !important; }"}}%%
-flowchart LR
-    push(["&lt;b&gt;Push or PR&lt;/b&gt;&lt;br/&gt;to a factory repo"]):::gh
-    queue["&lt;b&gt;GitHub queues the job&lt;/b&gt;&lt;br/&gt;runs-on: self-hosted,&lt;br/&gt;factory-run-RUN_ID"]:::gh
-    subgraph mac["Your Mac"]
-        direction LR
-        pool["&lt;b&gt;Pool service&lt;/b&gt;&lt;br/&gt;login service; polls the&lt;br/&gt;queue of each repo"]:::ci
-        share["&lt;b&gt;Free slot?&lt;/b&gt;&lt;br/&gt;fair share across repos,&lt;br/&gt;then PRs, P0 first.&lt;br/&gt;No: the job waits"]:::ci
-        runner["&lt;b&gt;Fresh runner&lt;/b&gt;&lt;br/&gt;copy of the base install,&lt;br/&gt;or a container"]:::ci
-        log["&lt;b&gt;Cleanup&lt;/b&gt;&lt;br/&gt;runner deleted, one line&lt;br/&gt;in jobs.jsonl"]:::ci
-    end
-    check(["&lt;b&gt;Check on the PR&lt;/b&gt;&lt;br/&gt;pass or fail"]):::done
-
-    push --&gt; queue
-    queue --&gt;|"seen by"| pool
-    pool --&gt; share
-    share --&gt;|"asks for a just-in-time&lt;br/&gt;runner with those labels"| runner
-    runner --&gt;|"takes that one job"| check
-    runner --&gt;|"then"| log
-
-    classDef gh fill:#57606A,stroke:#30363D,color:#fff
-    classDef ci fill:#F59E0B,stroke:#B45309,color:#1F1300,stroke-width:2px
-    classDef done fill:#1A7F4B,stroke:#0F5132,color:#fff
-    style mac fill:none,stroke:#F59E0B,stroke-width:2px,stroke-dasharray:6 4</code></pre>
+<p><a href="../../assets/diagrams/local-ci.svg"><img alt="How a CI job reaches the runner pool on your Mac" class="diagram" src="../../assets/diagrams/local-ci.svg" /></a></p>
 <p>With the repo variable <code>FACTORY_RUNNER=local</code>, the generated <code>ci.yml</code> asks for
 <code>runs-on: [self-hosted, factory-run-&lt;run_id&gt;]</code> (<a href="../../reference/ci-variables/">CI variables</a>). The pool, a login
 service on your Mac, watches the queue of each registered repo and, for each queued job:</p>

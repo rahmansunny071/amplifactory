@@ -223,8 +223,10 @@
   text-decoration: underline;
 }
 
-/* Mermaid diagrams: centred, and scroll sideways instead of shrinking past reading size. */
-.md-typeset .mermaid {
-  text-align: center;
-  overflow-x: auto;
+/* Excalidraw diagrams (docs/assets/diagrams/*.svg): a white card, also in dark mode. */
+.md-typeset img.diagram {
+  display: block;
+  margin: 1.5em auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--md-default-fg-color--lightest);
 }

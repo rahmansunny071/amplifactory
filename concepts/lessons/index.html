@@ -1611,26 +1611,7 @@
 <p>A <strong>lesson</strong> is a factory problem written down where it can be fixed: an issue labelled <code>lesson</code> in
 <code>rahmansunny071/amplifactory</code>. Every project the template made shares the same skills, briefs and gates, so
 one fix there reaches all of them.</p>
-<pre class="mermaid"><code>%%{init: {"themeCSS": ".node.you .nodeLabel, .node.you .nodeLabel p, .node.agent .nodeLabel, .node.agent .nodeLabel p, .node.gh .nodeLabel, .node.gh .nodeLabel p, .node.done .nodeLabel, .node.done .nodeLabel p { color: #fff !important; } .flowchart-link { stroke: var(--md-mermaid-edge-color) !important; } .marker { fill: var(--md-mermaid-edge-color) !important; stroke: var(--md-mermaid-edge-color) !important; } .edgeLabel, .edgeLabel p { background-color: var(--md-mermaid-label-bg-color) !important; color: var(--md-mermaid-label-fg-color) !important; }"}}%%
-flowchart LR
-    proj["&lt;b&gt;Your project&lt;/b&gt;&lt;br/&gt;the factory does something wrong"]:::you
-    skill["&lt;b&gt;factory-lesson&lt;/b&gt;&lt;br/&gt;drafts, checks for private data,&lt;br/&gt;asks you once"]:::agent
-    lesson["&lt;b&gt;lesson issue&lt;/b&gt;&lt;br/&gt;in rahmansunny071/&lt;br/&gt;amplifactory"]:::gh
-    release["&lt;b&gt;Release&lt;/b&gt;&lt;br/&gt;release PR closes the lesson;&lt;br/&gt;tag vX.Y.Z"]:::gh
-    sync["&lt;b&gt;sync-root-factory&lt;/b&gt;&lt;br/&gt;PR in every project"]:::agent
-    fixed(["&lt;b&gt;Fixed everywhere&lt;/b&gt;"]):::done
-
-    proj --&gt;|"file a factory lesson: ..."| skill
-    skill --&gt; lesson
-    lesson --&gt; release
-    release --&gt; sync
-    sync --&gt;|"you merge"| fixed
-    fixed -.-&gt;|"next run"| proj
-
-    classDef you fill:#00796B,stroke:#004D40,color:#fff,stroke-width:2px
-    classDef agent fill:#5C5CE0,stroke:#3D3DB8,color:#fff
-    classDef gh fill:#57606A,stroke:#30363D,color:#fff
-    classDef done fill:#1A7F4B,stroke:#0F5132,color:#fff</code></pre>
+<p><a href="../../assets/diagrams/lessons.svg"><img alt="A factory lesson goes from your project to a release and back" class="diagram" src="../../assets/diagrams/lessons.svg" /></a></p>
 <h2 id="what-counts">What counts<a class="headerlink" href="#what-counts" title="Permanent link">&para;</a></h2>
 <p>A lesson is about the <strong>factory</strong>, not your project's code:</p>
 <ul>

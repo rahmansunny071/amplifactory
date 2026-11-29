@@ -1672,46 +1672,25 @@ verifies findings and merges. Subagents do the heavy lifting.</p>
 action onto the harness's tools: the builder is reused with <code>SendMessage</code> in Claude Code, and in Copilot it is a
 background agent messaged with <code>write_agent</code>.</p>
 <h2 id="one-issue-step-by-step">One issue, step by step<a class="headerlink" href="#one-issue-step-by-step" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>%%{init: {"themeCSS": ".node.you .nodeLabel, .node.you .nodeLabel p, .node.agent .nodeLabel, .node.agent .nodeLabel p, .node.gh .nodeLabel, .node.gh .nodeLabel p, .node.done .nodeLabel, .node.done .nodeLabel p { color: #fff !important; } .node.ci .nodeLabel, .node.ci .nodeLabel p { color: #1F1300 !important; } .flowchart-link { stroke: var(--md-mermaid-edge-color) !important; } .marker { fill: var(--md-mermaid-edge-color) !important; stroke: var(--md-mermaid-edge-color) !important; } .edgeLabel, .edgeLabel p { background-color: var(--md-mermaid-label-bg-color) !important; color: var(--md-mermaid-label-fg-color) !important; } .cluster-label .nodeLabel, .cluster-label p { color: var(--md-mermaid-label-fg-color) !important; }"}}%%
-flowchart LR
-    plan["&lt;b&gt;1. Plan&lt;/b&gt;&lt;br/&gt;design file and&lt;br/&gt;draft PR"]:::agent
-    check["&lt;b&gt;2. Plan check&lt;/b&gt;&lt;br/&gt;you read it; critical issues&lt;br/&gt;get a design reviewer"]:::agent
-    build["&lt;b&gt;3. Build&lt;/b&gt;&lt;br/&gt;code, docs, checks,&lt;br/&gt;Handoff, PR ready"]:::agent
-    review["&lt;b&gt;4a. Fresh reviewer&lt;/b&gt;&lt;br/&gt;inline comments"]:::agent
-    ci["&lt;b&gt;4b. CI&lt;/b&gt;&lt;br/&gt;on the runner pool&lt;br/&gt;or GitHub-hosted"]:::ci
-    fix["&lt;b&gt;5. Fix&lt;/b&gt;&lt;br/&gt;same builder fixes blockers;&lt;br/&gt;you verify each one"]:::agent
-    gates["&lt;b&gt;6. 13 gates&lt;/b&gt;&lt;br/&gt;on the PR's current commit"]:::agent
-    merge(["&lt;b&gt;Merge&lt;/b&gt;&lt;br/&gt;next issue in the lane"]):::done
-    ready["&lt;b&gt;factory:ready-to-merge&lt;/b&gt;&lt;br/&gt;you merge"]:::you
-    ask["&lt;b&gt;Question on the PR&lt;/b&gt;&lt;br/&gt;the lane pauses"]:::you
-
-    plan --&gt; check --&gt; build
-    build --&gt; review
-    build --&gt; ci
-    review --&gt; fix
-    ci --&gt; fix
-    fix --&gt; gates
-    gates --&gt;|"all pass"| merge
-    gates -.-&gt;|"merge refused"| ready
-    gates -.-&gt;|"a gate fails, not mechanical"| ask
-
-    classDef you fill:#00796B,stroke:#004D40,color:#fff,stroke-width:2px
-    classDef agent fill:#5C5CE0,stroke:#3D3DB8,color:#fff
-    classDef ci fill:#F59E0B,stroke:#B45309,color:#1F1300,stroke-width:2px
-    classDef done fill:#1A7F4B,stroke:#0F5132,color:#fff</code></pre>
+<p><a href="../../assets/diagrams/pipeline.svg"><img alt="One issue from plan to merge" class="diagram" src="../../assets/diagrams/pipeline.svg" /></a></p>
 <ol>
 <li><strong>Plan.</strong> The builder writes <code>.factory/designs/issue-N.md</code> (goal, approach, files and interfaces touched,
    dependencies, risks, tests) and opens a <strong>draft PR</strong> from <code>local/issue-N</code>.</li>
-<li><strong>Plan check.</strong> Standard issues: you read the plan. <strong>Critical</strong> issues (privacy or security code, a new
-   dependency, a shared data contract, a public interface others build on) get a fresh design reviewer.</li>
+<li><strong>Plan check.</strong> Standard issues: the orchestrator skims the plan against the issue and the code. <strong>Critical</strong>
+   issues (privacy or security code, a new dependency, a shared data contract, a public interface others build on)
+   get a fresh design reviewer. A plan that needs a product or priority decision goes to you first.</li>
 <li><strong>Build.</strong> The same builder implements, <strong>updates the affected docs</strong>, runs the checks from <code>CLAUDE.md</code> until
    green, fills in the PR's <strong>Handoff</strong> (including a <strong>Docs</strong> line: what was updated, or "none needed" and why) and
    marks it ready.</li>
 <li><strong>Review ∥ CI.</strong> A fresh reviewer checks the diff against the plan and <code>CLAUDE.md</code>, including that docs and code
    agree (see <a href="#docs-ship-with-the-code">Docs ship with the code</a>). It posts <strong>inline comments</strong> tagged
    <code>[blocker]</code>, <code>[improvement]</code>, <code>[doc-debt]</code> or <code>[question]</code>; every blocker comes with a reproduction.</li>
-<li><strong>Fix.</strong> The builder fixes blockers. You verify each with its reproduction on the new commit and resolve the
-   thread. There is no second full review.</li>
+<li><strong>Fix.</strong> The builder fixes blockers. The orchestrator verifies each with its reproduction on the new commit and
+   resolves the thread. There is no second full review. Blockers left after two fix rounds go to you.</li>
+<li><strong>Questions.</strong> A reviewer's <code>question</code>, or anything else only you can decide, goes on the PR and pauses the lane
+   (see <a href="../flag-and-continue/">Flag and continue</a>).</li>
+<li><strong>File the rest.</strong> The non-blocking findings go into one <code>improvement</code> issue, and each <code>doc-debt</code> finding becomes
+   a sub-issue of the "Documentation tech-debt" issue. Their threads are resolved with a link.</li>
 <li><strong>Gates and merge.</strong> When all <a href="../../reference/gates/">thirteen gates</a> pass, the factory merges (merge commit) and
    the lane moves on. If the merge is refused, it hands the PR to you (see <a href="../flag-and-continue/#ready-to-merge">Ready to
    merge</a>).</li>

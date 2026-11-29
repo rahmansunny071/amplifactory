@@ -1676,11 +1676,16 @@
 <h1 id="lanes-and-priorities">Lanes and priorities<a class="headerlink" href="#lanes-and-priorities" title="Permanent link">&para;</a></h1>
 <p>A <strong>lane</strong> is a feature one builder can carry from start to finish: a parent issue labelled <code>lane</code>, whose <strong>native
 sub-issues, in order</strong>, are the lane's issues.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Lane A: STS end-to-end (P0)      #4 ──► #6
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Lane B: ConvoMem datasets (P1)   #5 ──► #8 ──► #9
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Lane C: OpenRouter traces (P2)   #7
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Lane D: Hardening (P3)           #17 ──► #18 ──► … ──► #25     (blocked by lane A)
-</code></pre></div>
+<p>The example below is the first plan of <a href="https://github.com/rahmansunny071/pensieve-traces">pensieve-traces</a>, the first
+project built with amplifactory. It turns coding-agent session traces into shareable trace formats (Hugging Face STS,
+OpenRouter Broadcast) and ConvoMem-style memory datasets. The brainstorm produced four lanes
+(<a href="https://github.com/rahmansunny071/pensieve-traces/issues/30">A #30</a>, <a href="https://github.com/rahmansunny071/pensieve-traces/issues/31">B #31</a>,
+<a href="https://github.com/rahmansunny071/pensieve-traces/issues/32">C #32</a>, <a href="https://github.com/rahmansunny071/pensieve-traces/issues/33">D #33</a>):
+the STS writer is the main path, and hardening waits for it.</p>
+<p><a href="../../assets/diagrams/lanes.svg"><img alt="Four lanes of pensieve-traces, each with its current issue" class="diagram" src="../../assets/diagrams/lanes.svg" /></a></p>
+<p><em>Each lane is a parent issue; its sub-issues run in order. Indigo: each lane's current issue. Lane D is blocked by
+lane A, so it starts when <code>#6</code> merges. By default one lane runs at a time, highest priority first. Lanes grow as the
+work goes: lane B later gained two more builder issues, and later lanes (E to H) followed.</em></p>
 <h2 id="the-rules">The rules<a class="headerlink" href="#the-rules" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

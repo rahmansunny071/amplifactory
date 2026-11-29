@@ -1654,6 +1654,11 @@
 <li>To render the working tree instead of the latest tag, use <code>--vcs-ref HEAD</code>.</li>
 <li>The docs in <code>docs/</code> are the source of the docs site (GitHub Pages). <code>.github/workflows/docs.yml</code>
   publishes them on every push to <code>main</code> that touches the docs.</li>
+<li>The diagrams are hand-placed <a href="https://excalidraw.com">Excalidraw</a> drawings in <code>docs/assets/diagrams/</code>: each
+  <code>name.excalidraw</code> is the source and <code>name.svg</code> the export the pages and README show. To change one, open the
+  <code>.excalidraw</code> file at excalidraw.com, edit it, save it back, and export the SVG with "Embed scene" off. Keep the
+  palette: indigo for agents, rose for you, slate for GitHub, amber for CI, green for merged; dashed lines for paths
+  off the main one.</li>
 </ul>
 
 
