@@ -30,17 +30,30 @@ defaults the question to `claude`. The model is `agent_model` with `claude` (def
 with `copilot` (default `claude-sonnet-5.5`; any model your plan offers), for example
 `--data agent_model=opus`. Each is asked only with its agent.
 
+```mermaid
+%%{init: {"themeCSS": ".node.you .nodeLabel, .node.you .nodeLabel p, .node.agent .nodeLabel, .node.agent .nodeLabel p, .node.gh .nodeLabel, .node.gh .nodeLabel p, .node.done .nodeLabel, .node.done .nodeLabel p { color: #fff !important; } .node.ci .nodeLabel, .node.ci .nodeLabel p { color: #1F1300 !important; } .flowchart-link { stroke: var(--md-mermaid-edge-color) !important; } .marker { fill: var(--md-mermaid-edge-color) !important; stroke: var(--md-mermaid-edge-color) !important; } .edgeLabel, .edgeLabel p { background-color: var(--md-mermaid-label-bg-color) !important; color: var(--md-mermaid-label-fg-color) !important; } .cluster-label .nodeLabel, .cluster-label p { color: var(--md-mermaid-label-fg-color) !important; }"}}%%
+flowchart LR
+    issue(["<b>Issue</b>"]):::gh
+    design["<b>Design agent</b><br/>writes the design,<br/>opens a draft PR"]:::agent
+    yours["<b>You review it</b><br/>edit the branch, or<br/>@claude revise (Claude only)"]:::you
+    build["<b>Build agent</b><br/>on factory/issue-N: code,<br/>checks until green, PR"]:::agent
+    review["<b>Review agent</b><br/>PR vs. the approved design<br/>and CLAUDE.md; comments only"]:::agent
+    merge(["<b>You merge</b>"]):::done
+
+    issue -->|"you add<br/>factory:design"| design
+    design --> yours
+    yours -->|"you add<br/>design:approved"| build
+    build --> review
+    review --> merge
+
+    classDef you fill:#00796B,stroke:#004D40,color:#fff,stroke-width:2px
+    classDef agent fill:#5C5CE0,stroke:#3D3DB8,color:#fff
+    classDef gh fill:#57606A,stroke:#30363D,color:#fff
+    classDef done fill:#1A7F4B,stroke:#0F5132,color:#fff
 ```
-issue ──(you: factory:design)──► DESIGN agent ──► draft design PR
-                                                      │  you review; edit it, or "@claude revise …"
-                              (you: design:approved) ─┘
-                                                      ▼
-                     BUILD agent on factory/issue-N: implement, run checks until green, open PR
-                                                      ▼
-                     REVIEW agent: PR vs. approved design + CLAUDE.md
-                                                      ▼
-                                              you merge
-```
+
+*The labels on the arrows are yours: only your labels start an agent (`factory-label-guard.yml` removes anyone
+else's), and no agent can merge.*
 
 | Workflow | Runs when |
 |---|---|

@@ -13,34 +13,34 @@ flowchart LR
     lanes["<b>Lanes P0–P3</b><br/>ordered issues"]:::gh
 
     you -->|"idea"| orch
-    orch -->|"brainstorm"| lanes
-    lanes -->|"you confirm<br/>once per lane"| builder
+    orch -->|"brainstorm;<br/>you confirm once"| lanes
+    lanes -->|"current issue"| builder
 
     subgraph issue["Per issue, in order"]
         direction LR
         builder["<b>Builder</b><br/>plan, build, fix"]:::agent
         pr["<b>Pull request</b><br/>with a Handoff"]:::gh
-        reviewer["<b>Fresh reviewer</b><br/>blocker, improvement,<br/>question comments"]:::agent
-        actions["<b>GitHub Actions</b><br/>queues ci.yml jobs"]:::gh
-        pool["<b>Runner pool</b><br/>on your Mac, one<br/>fresh runner per job"]:::ci
+        reviewer["<b>Fresh reviewer</b><br/>inline comments"]:::agent
+        ci["<b>CI</b><br/>GitHub-hosted, or your<br/>Mac's runner pool (opt-in)"]:::ci
         gates["<b>13 gates</b><br/>CI green, no blockers,<br/>Handoff, docs"]:::agent
-        merge(["<b>Merge</b>"]):::done
+        merge(["<b>Merge</b><br/>then the lane's next issue"]):::done
+        ready["<b>Ready to merge</b><br/>merge refused: you merge"]:::you
+        needs["<b>Needs you</b><br/>question on the PR; the<br/>lane pauses, others go on"]:::you
 
         builder -->|"opens"| pr
         pr --> reviewer
+        pr --> ci
         reviewer -->|"blockers"| builder
-        pr -->|"pull_request"| actions
-        actions -->|"self-hosted"| pool
-        pool -->|"checks"| pr
-        pr --> gates
+        reviewer --> gates
+        ci --> gates
         gates -->|"all pass"| merge
+        gates -.->|"merge refused"| ready
+        gates -.->|"a question, or<br/>a gate fails"| needs
     end
 
-    needs["<b>Needs you?</b><br/>question inline on the PR;<br/>the lane pauses, others continue"]:::you
-    builder -.->|"decision only you can make"| needs
-    gates -.->|"not sure, or a gate fails"| needs
+    later["<b>Issues for later</b><br/>improvements, doc-debt"]:::gh
+    reviewer -.->|"non-blocking<br/>findings"| later
     needs -.->|"you answer, say resume"| orch
-    merge -.->|"next issue"| builder
 
     classDef you fill:#00796B,stroke:#004D40,color:#fff,stroke-width:2px
     classDef agent fill:#5C5CE0,stroke:#3D3DB8,color:#fff
@@ -50,7 +50,7 @@ flowchart LR
     style issue fill:none,stroke:#00796B,stroke-width:2px,stroke-dasharray:6 4
 ```
 
-*Blue: agents. Grey: GitHub. Amber: CI on the runner pool on your Mac. Teal: you. Dotted lines: when it needs you, and the next issue.*
+*Blue: agents. Grey: GitHub. Amber: CI, on GitHub's runners by default or on your Mac's [runner pool](docs/concepts/local-ci.md). Teal: you. Dotted lines: what happens off the main path.*
 
 ## Quickstart
 
