@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="From nothing to a merged PR with CI on your Mac's runner pool: create a private project from the template, bootstrap it, plan one small CLI into issues and run the factory.">
+        <meta name="description" content="From nothing to a merged PR: create a private project from the template, bootstrap it, plan one small CLI into issues and run the factory. CI runs on GitHub's hosted runners; a runner pool on your Mac is an optional extra.">
       
       
       
@@ -919,10 +919,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-start-copilot-and-set-ci-up-on-the-pool" class="md-nav__link">
+  <a href="#4-start-a-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Start Copilot and set CI up on the pool
+        4. Start a session
       
     </span>
   </a>
@@ -967,6 +967,17 @@
     <span class="md-ellipsis">
       
         8. Found a factory problem? File a lesson
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optional-ci-on-your-mac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional: CI on your Mac
       
     </span>
   </a>
@@ -1667,10 +1678,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-start-copilot-and-set-ci-up-on-the-pool" class="md-nav__link">
+  <a href="#4-start-a-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Start Copilot and set CI up on the pool
+        4. Start a session
       
     </span>
   </a>
@@ -1722,6 +1733,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#optional-ci-on-your-mac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional: CI on your Mac
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1757,11 +1779,11 @@
 
 
 <h1 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
-<p>You'll create a private project from amplifactory, put its CI on your Mac's runner pool, turn one small idea
-into issues and let the factory take them to merged PRs. The example is <strong>slugify</strong>, a CLI that turns a title into a
-URL slug. It's offline, stdlib only and has trivial tests. It takes about 20 minutes plus the factory's run time.</p>
-<p>The commands and output below are from a real run of this path on macOS with a GitHub Enterprise Managed User (EMU) account, where hosted runners are off.
-Names are swapped for <code>slugify-demo</code>.</p>
+<p>You'll create a private project from amplifactory, turn one small idea into issues and let the factory take them to
+merged PRs, with CI on GitHub's hosted runners. The example is <strong>slugify</strong>, a CLI that turns a title into a URL slug.
+It's offline, stdlib only and has trivial tests. It takes about 15 minutes plus the factory's run time.</p>
+<p>The commands and output below are from a real run on macOS, with names swapped for <code>slugify-demo</code>. That run used the
+optional runner pool for CI; with hosted runners, only where CI runs is different.</p>
 <h2 id="0-check-your-tools">0. Check your tools<a class="headerlink" href="#0-check-your-tools" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3<span class="w"> </span>--version<span class="w">          </span><span class="c1"># 3.9 or newer</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>--version
@@ -1769,11 +1791,8 @@ Names are swapped for <code>slugify-demo</code>.</p>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>gh<span class="w"> </span>auth<span class="w"> </span>status<span class="w">             </span><span class="c1"># logged in to github.com</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>copilot<span class="w"> </span>--version<span class="w">          </span><span class="c1"># GitHub Copilot CLI (or use the Copilot app)</span>
 </code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Where GitHub-hosted runners are off</p>
-<p>That is the case for EMU personal repos. CI then needs the <a href="../../concepts/local-ci/">runner pool</a> on your
-Mac. Step 4 sets it up from inside Copilot. If your account has hosted runners, skip step 4: CI runs on <code>ubuntu-latest</code>.</p>
-</div>
+<p>Prefer Claude Code? Run <code>claude</code> wherever this page runs <code>copilot</code>; everything else is the same
+(<a href="../../guides/copilot-and-claude/">Copilot and Claude Code</a>).</p>
 <h2 id="1-generate-the-project">1. Generate the project<a class="headerlink" href="#1-generate-the-project" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>~/scratch<span class="w">        </span><span class="c1"># anywhere that is not inside another git repo</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uvx<span class="w"> </span>copier<span class="w"> </span>copy<span class="w"> </span>gh:rahmansunny071/amplifactory<span class="w"> </span>slugify-demo
@@ -1833,23 +1852,15 @@ Project board. It's safe to re-run. Check it:</p>
 </code></pre></div>
 <p>If bootstrap warns that it couldn't create the ruleset, <code>main</code> is unprotected: see
 <a href="../../reference/troubleshooting/">Troubleshooting</a>.</p>
-<h2 id="4-start-copilot-and-set-ci-up-on-the-pool">4. Start Copilot and set CI up on the pool<a class="headerlink" href="#4-start-copilot-and-set-ci-up-on-the-pool" title="Permanent link">&para;</a></h2>
+<h2 id="4-start-a-session">4. Start a session<a class="headerlink" href="#4-start-a-session" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>copilot<span class="w">       </span><span class="c1"># in slugify-demo; /model should show claude-opus-5.5, the orchestrator in CLAUDE.md</span>
 </code></pre></div>
-<p>Say <strong><code>set up CI runners</code></strong>. The <code>factory-ci</code> skill sets up the pool (it is opt-in; "run the factory" only checks
-it afterwards). It asks before each step: the repo setting for Actions, how many jobs
-may run at once, installing the pool's login service (once per Mac), pointing this repo at it, and one smoke-test CI
-run. Details: <a href="../../guides/local-ci-setup/">Local CI setup</a>.</p>
-<p>Check it from a normal terminal:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>gh<span class="w"> </span>variable<span class="w"> </span>list<span class="w"> </span>-R<span class="w"> </span>&lt;you&gt;/slugify-demo
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>python3<span class="w"> </span>.claude/skills/factory-ci/scripts/setup.py<span class="w"> </span>doctor<span class="w"> </span>--repo<span class="w"> </span>&lt;you&gt;/slugify-demo
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>FACTORY_RUNNER  local
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>ok: FACTORY_RUNNER is local
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>ok: the pool serves this repo
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>ok: actions/runner 2.338.2 installed
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>ok: the pool is up (0/8 busy)
-</code></pre></div>
+<p>CI runs on GitHub's hosted runners (<code>ubuntu-latest</code>); there's nothing to set up.</p>
+<div class="admonition note">
+<p class="admonition-title">Are GitHub-hosted runners off for your account?</p>
+<p>That's the case for EMU personal repos, among others: CI runs never start. Do the
+<a href="#optional-ci-on-your-mac">optional step: CI on your Mac</a> first, then come back here.</p>
+</div>
 <h2 id="5-brainstorm-into-lanes">5. Brainstorm into lanes<a class="headerlink" href="#5-brainstorm-into-lanes" title="Permanent link">&para;</a></h2>
 <p>In the same session:</p>
 <blockquote>
@@ -1857,16 +1868,14 @@ run. Details: <a href="../../guides/local-ci-setup/">Local CI setup</a>.</p>
 </blockquote>
 <p>Answer its questions briefly: offline, standard library only, <code>slugify "Hello, World!"</code> prints <code>hello-world</code>, ASCII is
 enough. It proposes a lane of ordered issues and asks you to <strong>confirm once</strong>. Then it creates them. From the run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>python3<span class="w"> </span>.claude/skills/factory/scripts/queue.py
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python3<span class="w"> </span>.claude/skills/factory/scripts/queue.py
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>  lane  pri  state     current    then              title
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    #2  P0   ready     #3         #4                Title to URL slug CLI
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>Lanes in parallel: 1
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>Work now: lane #2 → #3 (ready)
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>Paused, waiting on the maintainer: none
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>CI pool: up, 0/8 busy, 0 queued
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>  lane  pri  state     current    then              title
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    #2  P0   ready     #3         #4                Title to URL slug CLI
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Lanes in parallel: 1
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>Work now: lane #2 → #3 (ready)
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>Paused, waiting on the maintainer: none
 </code></pre></div>
 <p>Lane #2 holds #3, "Define and test the title-to-slug conversion contract", then #4, "Expose title-to-slug conversion
 through the CLI". See <a href="../../concepts/lanes/">Lanes and priorities</a>.</p>
@@ -1875,28 +1884,28 @@ through the CLI". See <a href="../../concepts/lanes/">Lanes and priorities</a>.<
 <p>run the factory</p>
 </blockquote>
 <p>For each issue, in order: a builder writes the plan and opens a <strong>draft PR</strong> from <code>local/issue-N</code>, then builds and marks
-it ready. CI runs <strong>on the pool</strong> while a fresh reviewer comments inline. The builder fixes the blockers, and the
+it ready. CI runs while a fresh reviewer comments inline. The builder fixes the blockers, and the
 orchestrator merges when every <a href="../../reference/gates/">gate</a> passes. Watch from a second terminal:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>gh<span class="w"> </span>pr<span class="w"> </span>list<span class="w"> </span>-R<span class="w"> </span>&lt;you&gt;/slugify-demo<span class="w"> </span>--state<span class="w"> </span>all
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>gh<span class="w"> </span>run<span class="w"> </span>list<span class="w"> </span>-R<span class="w"> </span>&lt;you&gt;/slugify-demo
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>gh<span class="w"> </span>pr<span class="w"> </span>list<span class="w"> </span>-R<span class="w"> </span>&lt;you&gt;/slugify-demo<span class="w"> </span>--state<span class="w"> </span>all
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>gh<span class="w"> </span>run<span class="w"> </span>list<span class="w"> </span>-R<span class="w"> </span>&lt;you&gt;/slugify-demo
 </code></pre></div>
 <p>If it asks you something, it's a PR comment with options and the label <code>factory:needs-maintainer</code>. Answer in the
 thread and say <strong><code>resume the factory</code></strong>. If it can't merge, the PR gets <code>factory:ready-to-merge</code> and a merge command
 in a comment: run it. See <a href="../../concepts/flag-and-continue/">Flag and continue</a>.</p>
 <p>When it's done:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>git<span class="w"> </span>pull
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>uv<span class="w"> </span>run<span class="w"> </span>slugify<span class="w"> </span><span class="s2">"Hello, World!"</span><span class="w">      </span><span class="c1"># hello-world</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>git<span class="w"> </span>pull
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>uv<span class="w"> </span>run<span class="w"> </span>slugify<span class="w"> </span><span class="s2">"Hello, World!"</span><span class="w">      </span><span class="c1"># hello-world</span>
 </code></pre></div>
 <h2 id="7-what-the-factory-keeps">7. What the factory keeps<a class="headerlink" href="#7-what-the-factory-keeps" title="Permanent link">&para;</a></h2>
 <p>The <strong>run log</strong>, <code>.factory/runs/&lt;date&gt;.jsonl</code> (gitignored), holds one line per orchestrator step: the plan, review and
 merge for each issue, with timings, tokens and pointers to PRs and commits. It holds no decisions. GitHub does, so
 deleting the log loses only the cost history.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>python3<span class="w"> </span>.claude/skills/factory/scripts/runlog.py<span class="w"> </span>status<span class="w">     </span><span class="c1"># last step per issue</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>python3<span class="w"> </span>.claude/skills/factory/scripts/runlog.py<span class="w"> </span>summary<span class="w">    </span><span class="c1"># wall time, fix rounds and tokens per issue</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>python3<span class="w"> </span>.claude/skills/factory/scripts/runlog.py<span class="w"> </span>status<span class="w">     </span><span class="c1"># last step per issue</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>python3<span class="w"> </span>.claude/skills/factory/scripts/runlog.py<span class="w"> </span>summary<span class="w">    </span><span class="c1"># wall time, fix rounds and tokens per issue</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>#3: done (last step: merge at 2026-11-27T07:38:21+00:00)
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a> issue      wall  fixes  tokens by model | by role
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    #3       0m      0  claude-opus-5.5=52,000, claude-sonnet-5.5=38,000 | builder=38,000, reviewer=52,000
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>#3: done (last step: merge at 2026-11-27T07:38:21+00:00)
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a> issue      wall  fixes  tokens by model | by role
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    #3       0m      0  claude-opus-5.5=52,000, claude-sonnet-5.5=38,000 | builder=38,000, reviewer=52,000
 </code></pre></div>
 <p>(The numbers above are example entries.) A new session picks up from the log and GitHub: say <strong><code>resume the factory</code></strong>.
 Start a fresh session every two or three issues.</p>
@@ -1909,6 +1918,25 @@ PR) and not your project's code, say it <strong>when it happens</strong>:</p>
 <p>The <code>factory-lesson</code> skill drafts an issue, checks it for private data, asks you once and files it with the <code>lesson</code>
 label in <code>rahmansunny071/amplifactory</code> (the template's repo), never in your own project. A later release fixes it, and
 <code>sync-root-factory</code> brings the fix into your project. See <a href="../../concepts/lessons/">Lessons</a>.</p>
+<h2 id="optional-ci-on-your-mac">Optional: CI on your Mac<a class="headerlink" href="#optional-ci-on-your-mac" title="Permanent link">&para;</a></h2>
+<p>Skip this unless GitHub-hosted runners are off for your account. The <strong>runner pool</strong> runs CI on your Mac
+instead: one pool per Mac, serving every factory repo on it, with a fresh runner for each job. See
+<a href="../../concepts/local-ci/">Local CI</a>.</p>
+<p>In the Copilot session from step 4, say <strong><code>set up CI runners</code></strong>. The <code>factory-ci</code> skill asks before each step: the
+repo setting for Actions, how many jobs may run at once, installing the pool's login service (once per Mac),
+pointing this repo at it, and one smoke-test CI run. Details: <a href="../../guides/local-ci-setup/">Local CI setup</a>.</p>
+<p>Check it from a normal terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>gh<span class="w"> </span>variable<span class="w"> </span>list<span class="w"> </span>-R<span class="w"> </span>&lt;you&gt;/slugify-demo
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>python3<span class="w"> </span>.claude/skills/factory-ci/scripts/setup.py<span class="w"> </span>doctor<span class="w"> </span>--repo<span class="w"> </span>&lt;you&gt;/slugify-demo
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>FACTORY_RUNNER  local
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>ok: FACTORY_RUNNER is local
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>ok: the pool serves this repo
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>ok: actions/runner 2.338.2 installed
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>ok: the pool is up (0/8 busy)
+</code></pre></div>
+<p>From then on <code>queue.py</code> ends with a line such as <code>CI pool: up, 0/8 busy, 0 queued</code>, and "run the factory" checks
+the pool before it starts.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../guides/day-to-day/">Day-to-day</a>: the phrases you'll use, and what the factory does on each.</li>

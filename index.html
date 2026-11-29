@@ -476,6 +476,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#why-amplifactory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why amplifactory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#get-started" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1551,6 +1562,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#why-amplifactory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why amplifactory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#get-started" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1616,13 +1638,52 @@ orchestrator merges when every gate passes. When it needs you, it asks on the PR
 skill, CI, labels, branch protection and a Project board. <code>copier update</code> brings in later releases.</p>
 <p><a href="assets/diagrams/overview.svg"><img alt="The factory: you, the orchestrator, lanes, and what happens to each issue" class="diagram" src="assets/diagrams/overview.svg" /></a></p>
 <p><em>Indigo: agents. Slate: GitHub. Amber: CI, on GitHub's runners by default or on your Mac's <a href="concepts/local-ci/">runner pool</a>. Rose: you. Green: merged. Dashed lines: what happens off the main path.</em></p>
+<h2 id="why-amplifactory">Why amplifactory<a class="headerlink" href="#why-amplifactory" title="Permanent link">&para;</a></h2>
+<p>amplifactory began as a way to pursue personal projects with coding agents and still trust what they ship. Agents
+write code fast, but speed only counts when the result is reliable, so every change goes through an issue, a plan,
+CI and tests, and a fresh review before it merges. The aim was velocity, and a recipe that works the same way in
+every project. The inspiration was the cookiecutter-style starter templates of the React world, where one command
+gives you a working project to build on. amplifactory does the same for an agent factory: each repo generated from
+the template starts with the same rules, skill, CI and gates, and a fix to the factory reaches all of them. <a href="https://github.com/rahmansunny071/pensieve-traces">pensieve-traces</a> was the first
+project built this way.</p>
+<p>Five principles shape the factory. All of them came out of real runs:</p>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>In practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency over completeness</strong></td>
+<td>Until the first release, only <a href="concepts/pipeline/#urgency-triage">blockers</a> are fixed inside a PR. Everything else becomes an <code>improvement</code> issue, so the main path works end to end first.</td>
+</tr>
+<tr>
+<td><strong>Don't pay for context twice</strong></td>
+<td>The builder that plans an issue also builds it and fixes the review's blockers. Only reviewers start fresh, and a replacement agent starts from the PR's Handoff, not from scratch. Agents hand work over through GitHub (the issue, the plan, the Handoff, review threads), so the messages they pass are also the record of how each decision evolved. See <a href="concepts/where-knowledge-lives/">Where knowledge lives</a>.</td>
+</tr>
+<tr>
+<td><strong>Flag and continue</strong></td>
+<td>A decision only you can make goes on the PR as a question with options and a recommendation. Only that lane pauses; the run goes on. Reply in the thread when it suits you and say "resume": the agents apply your answer, reply on the thread and resolve it. See <a href="concepts/flag-and-continue/">Flag and continue</a>.</td>
+</tr>
+<tr>
+<td><strong>Lanes give the work its shape</strong></td>
+<td>Work is lanes of ordered issues, ranked <code>P0</code>–<code>P3</code> and linked by "blocked by", so the order is explicit and visible on GitHub. See <a href="concepts/lanes/">Lanes</a>.</td>
+</tr>
+<tr>
+<td><strong>Proposals become issues</strong></td>
+<td>Follow-ups the agent suggests become issues in the queue, not quick fixes slipped into a session. See <a href="concepts/lanes/#proposals-become-issues">Proposals become issues</a>.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="get-started">Get started<a class="headerlink" href="#get-started" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
 <ul>
 <li>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2h10l-3.5 7H17l-7 13v-8H7zm2 2v8h3v2.66L14 11h-3.76l3.52-7z"/></svg></span> <strong>Quick start</strong></p>
 <hr />
-<p>One small CLI, from <code>copier copy</code> of the template to a merged PR with CI on your Mac's runner pool.</p>
+<p>One small CLI, from <code>copier copy</code> of the template to merged PRs, with CI on GitHub's hosted runners.</p>
 <p><a href="getting-started/quick-start/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Quick start</a></p>
 </li>
 <li>
