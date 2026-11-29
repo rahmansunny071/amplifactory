@@ -8,6 +8,13 @@ description: "How work is shaped: lanes are parent issues whose native sub-issue
 A **lane** is a feature one builder can carry from start to finish: a parent issue labelled `lane`, whose **native
 sub-issues, in order**, are the lane's issues.
 
+The example below is the first plan of [pensieve-traces](https://github.com/rahmansunny071/pensieve-traces), the first
+project built with amplifactory. It turns coding-agent session traces into shareable trace formats (Hugging Face STS,
+OpenRouter Broadcast) and ConvoMem-style memory datasets. The brainstorm produced four lanes
+([A #30](https://github.com/rahmansunny071/pensieve-traces/issues/30), [B #31](https://github.com/rahmansunny071/pensieve-traces/issues/31),
+[C #32](https://github.com/rahmansunny071/pensieve-traces/issues/32), [D #33](https://github.com/rahmansunny071/pensieve-traces/issues/33)):
+the STS writer is the main path, and hardening waits for it.
+
 ```mermaid
 %%{init: {"themeCSS": ".node.you .nodeLabel, .node.you .nodeLabel p, .node.agent .nodeLabel, .node.agent .nodeLabel p, .node.gh .nodeLabel, .node.gh .nodeLabel p, .node.done .nodeLabel, .node.done .nodeLabel p { color: #fff !important; } .node.ci .nodeLabel, .node.ci .nodeLabel p { color: #1F1300 !important; } .flowchart-link { stroke: var(--md-mermaid-edge-color) !important; } .marker { fill: var(--md-mermaid-edge-color) !important; stroke: var(--md-mermaid-edge-color) !important; } .edgeLabel, .edgeLabel p { background-color: var(--md-mermaid-label-bg-color) !important; color: var(--md-mermaid-label-fg-color) !important; } .cluster-label .nodeLabel, .cluster-label p { color: var(--md-mermaid-label-fg-color) !important; }"}}%%
 flowchart LR
@@ -40,7 +47,8 @@ flowchart LR
 ```
 
 *Each lane is a parent issue; its sub-issues run in order. Blue: each lane's current issue. Lane D is blocked by
-lane A, so it starts when `#6` merges. By default one lane runs at a time, highest priority first.*
+lane A, so it starts when `#6` merges. By default one lane runs at a time, highest priority first. Lanes grow as the
+work goes: lane B later gained two more builder issues, and later lanes (E to H) followed.*
 
 ## The rules
 
