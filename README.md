@@ -6,71 +6,9 @@
 
 You plan with an agent: an idea becomes prioritized lanes of ordered GitHub issues. Then the factory takes each issue from plan to merged PR: a builder plans, builds and fixes, a fresh reviewer checks the work, and the orchestrator merges when the gates pass (by default Claude Opus orchestrates and reviews, and Claude Sonnet builds). When it needs you, it asks on the PR and keeps working. Every generated repo gets this process, with two ways to run it: the interactive **`factory` skill** in GitHub Copilot (the CLI or the app) or Claude Code (recommended), and an optional, async **GitHub Actions mode** (off unless you generate with `--data actions_agent=copilot` or `claude`). Either way you stay the only one who can start work, approve it, merge to `main` or publish.
 
-```mermaid
-flowchart LR
-    you(["<b>You</b><br/>idea, answers, final say"]):::you
-    orch["<b>Orchestrator</b><br/>your Copilot or Claude session"]:::agent
-    lanes["<b>Lanes P0–P3</b><br/>ordered issues"]:::gh
+[![The factory: you, the orchestrator, lanes, and what happens to each issue](docs/assets/diagrams/overview.svg)](docs/assets/diagrams/overview.svg)
 
-    you -->|"idea"| orch
-    orch -->|"brainstorm;<br/>you confirm once"| lanes
-    lanes -->|"current issue"| builder
-
-    subgraph issue["Per issue, in order"]
-        direction LR
-        builder["<b>Builder</b><br/>plan, build, fix"]:::agent
-        pr["<b>Pull request</b><br/>with a Handoff"]:::gh
-        reviewer["<b>Fresh reviewer</b><br/>inline comments"]:::agent
-        ci["<b>CI</b><br/>GitHub-hosted, or your<br/>Mac's runner pool (opt-in)"]:::ci
-        gates["<b>13 gates</b><br/>CI green, no blockers,<br/>Handoff, docs"]:::agent
-        merge(["<b>Merge</b><br/>then the lane's next issue"]):::done
-        ready["<b>Ready to merge</b><br/>merge refused: you merge"]:::you
-        needs["<b>Needs you</b><br/>question on the PR; the<br/>lane pauses, others go on"]:::you
-
-        builder -->|"opens"| pr
-        pr --> reviewer
-        pr --> ci
-        reviewer -->|"blockers"| builder
-        reviewer --> gates
-        ci --> gates
-        gates -->|"all pass"| merge
-        gates -.->|"merge refused"| ready
-        gates -.->|"a question, or<br/>a gate fails"| needs
-    end
-
-    later["<b>Issues for later</b><br/>improvements, doc-debt"]:::gh
-    reviewer -.->|"non-blocking<br/>findings"| later
-    needs -.->|"you answer, say resume"| orch
-
-    classDef you fill:#00796B,stroke:#004D40,color:#fff,stroke-width:2px
-    classDef agent fill:#5C5CE0,stroke:#3D3DB8,color:#fff
-    classDef gh fill:#57606A,stroke:#30363D,color:#fff
-    classDef ci fill:#F59E0B,stroke:#B45309,color:#1F1300,stroke-width:2px
-    classDef done fill:#1A7F4B,stroke:#0F5132,color:#fff
-    style issue fill:none,stroke:#00796B,stroke-width:2px,stroke-dasharray:6 4
-```
-
-*Blue: agents. Grey: GitHub. Amber: CI, on GitHub's runners by default or on your Mac's [runner pool](docs/concepts/local-ci.md). Teal: you. Dotted lines: what happens off the main path.*
-
-### Diagram options (for comparison; temporary)
-
-The same overview, drawn three other ways. One will replace the Mermaid diagrams across the docs; this section goes
-once it's picked. The sources are in [`docs/assets/diagrams/`](docs/assets/diagrams/).
-
-**1. D2, ELK layout** (text source [`overview.d2`](docs/assets/diagrams/overview.d2); the layout engine places
-everything, `d2 --layout elk overview.d2 overview-d2.svg`)
-
-<img src="docs/assets/diagrams/overview-d2.svg" alt="The overview diagram drawn with D2" width="520">
-
-**2. Excalidraw** (hand-placed; open [`overview.excalidraw`](docs/assets/diagrams/overview.excalidraw) at
-excalidraw.com to edit, then export as SVG)
-
-<img src="docs/assets/diagrams/overview-excalidraw.svg" alt="The overview diagram drawn with Excalidraw" width="100%">
-
-**3. draw.io** (hand-placed; open [`overview.drawio`](docs/assets/diagrams/overview.drawio) in diagrams.net or the
-desktop app to edit, then export as SVG)
-
-<img src="docs/assets/diagrams/overview-drawio.svg" alt="The overview diagram drawn with draw.io" width="100%">
+*Indigo: agents. Slate: GitHub. Amber: CI, on GitHub's runners by default or on your Mac's [runner pool](docs/concepts/local-ci.md). Rose: you. Green: merged. Dashed lines: what happens off the main path.*
 
 ## Quickstart
 

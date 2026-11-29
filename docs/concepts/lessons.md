@@ -9,28 +9,7 @@ A **lesson** is a factory problem written down where it can be fixed: an issue l
 `rahmansunny071/amplifactory`. Every project the template made shares the same skills, briefs and gates, so
 one fix there reaches all of them.
 
-```mermaid
-%%{init: {"themeCSS": ".node.you .nodeLabel, .node.you .nodeLabel p, .node.agent .nodeLabel, .node.agent .nodeLabel p, .node.gh .nodeLabel, .node.gh .nodeLabel p, .node.done .nodeLabel, .node.done .nodeLabel p { color: #fff !important; } .flowchart-link { stroke: var(--md-mermaid-edge-color) !important; } .marker { fill: var(--md-mermaid-edge-color) !important; stroke: var(--md-mermaid-edge-color) !important; } .edgeLabel, .edgeLabel p { background-color: var(--md-mermaid-label-bg-color) !important; color: var(--md-mermaid-label-fg-color) !important; }"}}%%
-flowchart LR
-    proj["<b>Your project</b><br/>the factory does something wrong"]:::you
-    skill["<b>factory-lesson</b><br/>drafts, checks for private data,<br/>asks you once"]:::agent
-    lesson["<b>lesson issue</b><br/>in rahmansunny071/<br/>amplifactory"]:::gh
-    release["<b>Release</b><br/>release PR closes the lesson;<br/>tag vX.Y.Z"]:::gh
-    sync["<b>sync-root-factory</b><br/>PR in every project"]:::agent
-    fixed(["<b>Fixed everywhere</b>"]):::done
-
-    proj -->|"file a factory lesson: ..."| skill
-    skill --> lesson
-    lesson --> release
-    release --> sync
-    sync -->|"you merge"| fixed
-    fixed -.->|"next run"| proj
-
-    classDef you fill:#00796B,stroke:#004D40,color:#fff,stroke-width:2px
-    classDef agent fill:#5C5CE0,stroke:#3D3DB8,color:#fff
-    classDef gh fill:#57606A,stroke:#30363D,color:#fff
-    classDef done fill:#1A7F4B,stroke:#0F5132,color:#fff
-```
+[![A factory lesson goes from your project to a release and back](../assets/diagrams/lessons.svg){ .diagram }](../assets/diagrams/lessons.svg)
 
 ## What counts
 

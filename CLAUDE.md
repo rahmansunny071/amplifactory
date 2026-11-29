@@ -31,6 +31,7 @@ it, and never quote values from it in issues, PRs or commits. Tests use syntheti
 - Delimiters are `[[ var ]]`, `[% block %]` and `[# comment #]`, so GitHub Actions `${{ }}` is untouched.
 - `docs/`: the MkDocs Material site (`mkdocs.yml` at the root). `hooks/` (`changelog.py` builds the
   changelog page from `CHANGELOG.md`) and `overrides/` are part of that site.
+  Diagrams are Excalidraw files in `docs/assets/diagrams/` (`.excalidraw` source next to its `.svg` export).
 - `.github/workflows/template-ci.yml`: renders the variants and checks the generated project.
 - `scripts/check.sh`: runs the same checks locally. `scripts/test-check.sh` tests it against fake repos
   (Template CI's `check-sh` job); run it when you change `check.sh`.

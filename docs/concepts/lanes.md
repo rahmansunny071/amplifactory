@@ -15,38 +15,9 @@ OpenRouter Broadcast) and ConvoMem-style memory datasets. The brainstorm produce
 [C #32](https://github.com/rahmansunny071/pensieve-traces/issues/32), [D #33](https://github.com/rahmansunny071/pensieve-traces/issues/33)):
 the STS writer is the main path, and hardening waits for it.
 
-```mermaid
-%%{init: {"themeCSS": ".node.you .nodeLabel, .node.you .nodeLabel p, .node.agent .nodeLabel, .node.agent .nodeLabel p, .node.gh .nodeLabel, .node.gh .nodeLabel p, .node.done .nodeLabel, .node.done .nodeLabel p { color: #fff !important; } .node.ci .nodeLabel, .node.ci .nodeLabel p { color: #1F1300 !important; } .flowchart-link { stroke: var(--md-mermaid-edge-color) !important; } .marker { fill: var(--md-mermaid-edge-color) !important; stroke: var(--md-mermaid-edge-color) !important; } .edgeLabel, .edgeLabel p { background-color: var(--md-mermaid-label-bg-color) !important; color: var(--md-mermaid-label-fg-color) !important; } .cluster-label .nodeLabel, .cluster-label p { color: var(--md-mermaid-label-fg-color) !important; }"}}%%
-flowchart LR
-    subgraph D["Lane D: Hardening · P3"]
-        direction LR
-        d17["#35;17"]:::gh --> d18["#35;18"]:::gh --> dmore["…"]:::gh --> d25["#35;25"]:::gh
-    end
-    subgraph C["Lane C: OpenRouter traces · P2"]
-        direction LR
-        c7["<b>#35;7</b> current"]:::agent
-    end
-    subgraph B["Lane B: ConvoMem datasets · P1"]
-        direction LR
-        b5["<b>#35;5</b> current"]:::agent --> b8["#35;8"]:::gh --> b9["#35;9"]:::gh
-    end
-    subgraph A["Lane A: STS end-to-end · P0, the main path"]
-        direction LR
-        a4["<b>#35;4</b> current"]:::agent --> a6["#35;6"]:::gh
-    end
-    A -.->|"blocks"| D
+[![Four lanes of pensieve-traces, each with its current issue](../assets/diagrams/lanes.svg){ .diagram }](../assets/diagrams/lanes.svg)
 
-    classDef you fill:#00796B,stroke:#004D40,color:#fff,stroke-width:2px
-    classDef agent fill:#5C5CE0,stroke:#3D3DB8,color:#fff
-    classDef gh fill:#57606A,stroke:#30363D,color:#fff
-    classDef done fill:#1A7F4B,stroke:#0F5132,color:#fff
-    style A fill:none,stroke:#00796B,stroke-width:2px
-    style B fill:none,stroke:#57606A,stroke-dasharray:6 4
-    style C fill:none,stroke:#57606A,stroke-dasharray:6 4
-    style D fill:none,stroke:#57606A,stroke-dasharray:6 4
-```
-
-*Each lane is a parent issue; its sub-issues run in order. Blue: each lane's current issue. Lane D is blocked by
+*Each lane is a parent issue; its sub-issues run in order. Indigo: each lane's current issue. Lane D is blocked by
 lane A, so it starts when `#6` merges. By default one lane runs at a time, highest priority first. Lanes grow as the
 work goes: lane B later gained two more builder issues, and later lanes (E to H) followed.*
 
