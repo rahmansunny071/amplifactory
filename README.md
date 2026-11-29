@@ -52,6 +52,26 @@ flowchart LR
 
 *Blue: agents. Grey: GitHub. Amber: CI, on GitHub's runners by default or on your Mac's [runner pool](docs/concepts/local-ci.md). Teal: you. Dotted lines: what happens off the main path.*
 
+### Diagram options (for comparison; temporary)
+
+The same overview, drawn three other ways. One will replace the Mermaid diagrams across the docs; this section goes
+once it's picked. The sources are in [`docs/assets/diagrams/`](docs/assets/diagrams/).
+
+**1. D2, ELK layout** (text source [`overview.d2`](docs/assets/diagrams/overview.d2); the layout engine places
+everything, `d2 --layout elk overview.d2 overview-d2.svg`)
+
+<img src="docs/assets/diagrams/overview-d2.svg" alt="The overview diagram drawn with D2" width="520">
+
+**2. Excalidraw** (hand-placed; open [`overview.excalidraw`](docs/assets/diagrams/overview.excalidraw) at
+excalidraw.com to edit, then export as SVG)
+
+<img src="docs/assets/diagrams/overview-excalidraw.svg" alt="The overview diagram drawn with Excalidraw" width="100%">
+
+**3. draw.io** (hand-placed; open [`overview.drawio`](docs/assets/diagrams/overview.drawio) in diagrams.net or the
+desktop app to edit, then export as SVG)
+
+<img src="docs/assets/diagrams/overview-drawio.svg" alt="The overview diagram drawn with draw.io" width="100%">
+
 ## Quickstart
 
 You need Python 3.9 or newer (the skill's scripts run as `python3`), [uv](https://docs.astral.sh/uv/), git, the [GitHub CLI](https://cli.github.com/) (`gh`, logged in), and [GitHub Copilot](https://docs.github.com/copilot/how-tos/copilot-cli) (the CLI or the app) or [Claude Code](https://claude.com/claude-code). The [Quick start](docs/getting-started/quick-start.md) walks this path on one small project, with the output you should see.
