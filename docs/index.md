@@ -33,8 +33,8 @@ Five principles shape the factory. All of them came out of real runs:
 | Principle | In practice |
 |---|---|
 | **Urgency over completeness** | Until the first release, only [blockers](concepts/pipeline.md#urgency-triage) are fixed inside a PR. Everything else becomes an `improvement` issue, so the main path works end to end first. |
-| **Don't pay for context twice** | The builder that plans an issue also builds it and fixes the review's blockers. Only reviewers start fresh, and a replacement agent starts from the PR's Handoff, not from scratch. |
-| **Flag and continue** | A decision only you can make goes on the PR as a question with options and a recommendation. Only that lane pauses; the run goes on. See [Flag and continue](concepts/flag-and-continue.md). |
+| **Don't pay for context twice** | The builder that plans an issue also builds it and fixes the review's blockers. Only reviewers start fresh, and a replacement agent starts from the PR's Handoff, not from scratch. Agents hand work over through GitHub (the issue, the plan, the Handoff, review threads), so the messages they pass are also the record of how each decision evolved. See [Where knowledge lives](concepts/where-knowledge-lives.md). |
+| **Flag and continue** | A decision only you can make goes on the PR as a question with options and a recommendation. Only that lane pauses; the run goes on. Reply in the thread when it suits you and say "resume": the agents apply your answer, reply on the thread and resolve it. See [Flag and continue](concepts/flag-and-continue.md). |
 | **Lanes give the work its shape** | Work is lanes of ordered issues, ranked `P0`–`P3` and linked by "blocked by", so the order is explicit and visible on GitHub. See [Lanes](concepts/lanes.md). |
 | **Proposals become issues** | Follow-ups the agent suggests become issues in the queue, not quick fixes slipped into a session. See [Proposals become issues](concepts/lanes.md#proposals-become-issues). |
 
