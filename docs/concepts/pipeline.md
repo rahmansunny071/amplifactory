@@ -40,7 +40,7 @@ background agent messaged with `write_agent`.
    (see [Flag and continue](flag-and-continue.md)).
 7. **File the rest.** The non-blocking findings go into one `improvement` issue, and each `doc-debt` finding becomes
    a sub-issue of the "Documentation tech-debt" issue. Their threads are resolved with a link.
-8. **Gates and merge.** When all [thirteen gates](../reference/gates.md) pass, the factory merges (merge commit) and
+8. **Gates and merge.** When all [thirteen merge gates](../reference/gates.md) pass, the factory merges (merge commit) and
    the lane moves on. If the merge is refused, it hands the PR to you (see [Ready to
    merge](flag-and-continue.md#ready-to-merge)).
 
