@@ -24,8 +24,9 @@ skill, CI, labels, branch protection and a Project board. `copier update` brings
 amplifactory began as a way to pursue personal projects with coding agents and still trust what they ship. Agents
 write code fast, but speed only counts when the result is reliable, so every change goes through an issue, a plan,
 CI and tests, and a fresh review before it merges. The aim was velocity, and a recipe that works the same way in
-every project: each repo generated from the template gets the same rules, skill, CI and gates, and a fix to the
-factory reaches all of them. [pensieve-traces](https://github.com/rahmansunny071/pensieve-traces) was the first
+every project. The inspiration was the cookiecutter-style starter templates of the React world, where one command
+gives you a working project to build on. amplifactory does the same for an agent factory: each repo generated from
+the template starts with the same rules, skill, CI and gates, and a fix to the factory reaches all of them. [pensieve-traces](https://github.com/rahmansunny071/pensieve-traces) was the first
 project built this way.
 
 Five principles shape the factory. All of them came out of real runs:
