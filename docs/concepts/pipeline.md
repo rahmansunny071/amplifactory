@@ -23,6 +23,8 @@ background agent messaged with `write_agent`.
 
 [![One issue from plan to merge](../assets/diagrams/pipeline.svg){ .diagram }](../assets/diagrams/pipeline.svg)
 
+0. **Spec check.** The orchestrator runs `lanes.py spec-check N`. An issue without a background or problem, a
+   what to fix and acceptance criteria is refined first ([Issues say why, what and when](issue-specs.md)).
 1. **Plan.** The builder writes `.factory/designs/issue-N.md` (goal, approach, files and interfaces touched,
    dependencies, risks, tests) and opens a **draft PR** from `local/issue-N`.
 2. **Plan check.** Standard issues: the orchestrator skims the plan against the issue and the code. **Critical**

@@ -36,6 +36,8 @@ Lane states, from the lane's current issue: `active` (a PR in progress), `replie
 
 *Issues* labelled `factory:ready-to-merge` are also listed under "Waiting for you to merge", each with its PR. A loose one appears only there, not under "Not in a lane". `--json` has the same list as `waiting_to_merge`: `[{"issue": N, "pr": M}]` (`pr` is `null` when no open PR is found).
 
+An issue that fails `lanes.py spec-check` is marked `needs spec` (in "Work now": `needs spec: refine it first`); its state doesn't change. `--json` lists what it lacks as `missing_sections` on each issue.
+
 The "Documentation tech-debt" tracking issue is never listed as work; its open sub-issues appear under "Not in a
 lane" as improvements.
 
@@ -63,9 +65,10 @@ Creates and maintains lanes with native GitHub features (sub-issues and dependen
 | `project-add ISSUE… --project N` | add to the Project board and set its Priority field from the label |
 | `show LANE` | print the lane's order |
 | `doc-debt find` | print the "Documentation tech-debt" issue's number, creating it (and its labels) if missing |
-| `doc-debt add --title T --body-file F` | file a doc todo (`documentation`, `improvement`, `P2`) as a sub-issue of it |
+| `doc-debt add --title T --body-file F` | file a doc todo (`documentation`, `improvement`, `P2`) as a sub-issue of it; refuses a body that fails `spec-check` |
 | `doc-debt add --issue N` | label an existing issue as a doc todo and link it as a sub-issue |
 | `doc-debt list [--json]` | the open doc todos, which the builder gets for ride-alongs |
+| `spec-check [ISSUE…] [--body-file F]…` | check that each issue (or draft body) has non-empty `Background / problem`, `What to fix` and `Acceptance criteria` sections; prints `ok` or what's missing per issue, exits 1 if any is missing. Headings of any level count, `Background` or `Problem` alone too; GitHub's `_No response_` and HTML comments are not content. See [Issues say why, what and when](../concepts/issue-specs.md) |
 
 The tracking issue is found by its **exact title**, open and labelled `documentation`; if there are several, the
 oldest wins.
