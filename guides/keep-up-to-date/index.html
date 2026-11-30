@@ -517,6 +517,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../concepts/issue-specs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Issues say why, what and when
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../concepts/pipeline/" class="md-nav__link">
         
   
@@ -1715,7 +1743,7 @@ in the project if any, and the template files to change. See <a href="../evolvin
 <li>Searches open and closed <code>lesson</code> issues for a duplicate. An open match gets a comment instead of a new issue. A
    closed match is already fixed: it points to the fixing release and to updating (<code>copier update</code> or
    <code>sync-root-factory</code>).</li>
-<li>Drafts the body (What happened, Fix applied in the generated repo, Template files to change, Options, Takeaway)
+<li>Drafts the body (Background / problem with the fix applied in the generated repo, What to fix with the template files and any options, Acceptance criteria, Takeaway; checked with <code>lanes.py spec-check</code>)
    and checks it for real data, secrets and private paths, since the issue goes to another repo.</li>
 <li>Asks you <strong>once</strong>. If you edit the draft, it re-checks the text and shows the result before filing. It creates
    the issue with the <code>lesson</code> label and reports the URL.</li>

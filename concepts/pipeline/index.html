@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://rahmansunny071.github.io/amplifactory/concepts/pipeline/">
       
       
-        <link rel="prev" href="../lanes/">
+        <link rel="prev" href="../issue-specs/">
       
       
         <link rel="next" href="../flag-and-continue/">
@@ -507,6 +507,34 @@
     
   
     Lanes and priorities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issue-specs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Issues say why, what and when
   
 
     
@@ -1674,6 +1702,8 @@ background agent messaged with <code>write_agent</code>.</p>
 <h2 id="one-issue-step-by-step">One issue, step by step<a class="headerlink" href="#one-issue-step-by-step" title="Permanent link">&para;</a></h2>
 <p><a href="../../assets/diagrams/pipeline.svg"><img alt="One issue from plan to merge" class="diagram" src="../../assets/diagrams/pipeline.svg" /></a></p>
 <ol>
+<li><strong>Spec check.</strong> The orchestrator runs <code>lanes.py spec-check N</code>. An issue without a background or problem, a
+   what to fix and acceptance criteria is refined first (<a href="../issue-specs/">Issues say why, what and when</a>).</li>
 <li><strong>Plan.</strong> The builder writes <code>.factory/designs/issue-N.md</code> (goal, approach, files and interfaces touched,
    dependencies, risks, tests) and opens a <strong>draft PR</strong> from <code>local/issue-N</code>.</li>
 <li><strong>Plan check.</strong> Standard issues: the orchestrator skims the plan against the issue and the code. <strong>Critical</strong>
@@ -1752,7 +1782,7 @@ a PR:</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../lanes/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Lanes and priorities">
+          <a href="../issue-specs/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Issues say why, what and when">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1762,7 +1792,7 @@ a PR:</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Lanes and priorities
+                Issues say why, what and when
               </div>
             </div>
           </a>

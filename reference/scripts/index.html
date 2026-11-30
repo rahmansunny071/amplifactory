@@ -517,6 +517,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../concepts/issue-specs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Issues say why, what and when
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../concepts/pipeline/" class="md-nav__link">
         
   
@@ -1784,6 +1812,7 @@
 </table>
 <p>Lane states, from the lane's current issue: <code>active</code> (a PR in progress), <code>replied</code> (you answered a question), <code>merge</code> (every gate passed but the merge was refused, so you merge it; uses no slot, and the lane's later issues wait), <code>ready</code>, <code>asked</code> (waiting on you; uses no slot), <code>blocked</code>, <code>waiting</code> (on another lane or issue), <code>done</code>.</p>
 <p><em>Issues</em> labelled <code>factory:ready-to-merge</code> are also listed under "Waiting for you to merge", each with its PR. A loose one appears only there, not under "Not in a lane". <code>--json</code> has the same list as <code>waiting_to_merge</code>: <code>[{"issue": N, "pr": M}]</code> (<code>pr</code> is <code>null</code> when no open PR is found).</p>
+<p>An issue that fails <code>lanes.py spec-check</code> is marked <code>needs spec</code> (in "Work now": <code>needs spec: refine it first</code>); its state doesn't change. <code>--json</code> lists what it lacks as <code>missing_sections</code> on each issue.</p>
 <p>The "Documentation tech-debt" tracking issue is never listed as work; its open sub-issues appear under "Not in a
 lane" as improvements.</p>
 <p><strong>The CI pool line.</strong> On a Mac that runs the <a href="../../concepts/local-ci/">runner pool</a> (home: <code>$FACTORY_RUNNER_POOL_HOME</code>, else <code>~/.amplifactory/runner-pool</code>), the table ends with one line read from the pool's files, with no API call:</p>
@@ -1835,7 +1864,7 @@ lane" as improvements.</p>
 </tr>
 <tr>
 <td><code>doc-debt add --title T --body-file F</code></td>
-<td>file a doc todo (<code>documentation</code>, <code>improvement</code>, <code>P2</code>) as a sub-issue of it</td>
+<td>file a doc todo (<code>documentation</code>, <code>improvement</code>, <code>P2</code>) as a sub-issue of it; refuses a body that fails <code>spec-check</code></td>
 </tr>
 <tr>
 <td><code>doc-debt add --issue N</code></td>
@@ -1844,6 +1873,10 @@ lane" as improvements.</p>
 <tr>
 <td><code>doc-debt list [--json]</code></td>
 <td>the open doc todos, which the builder gets for ride-alongs</td>
+</tr>
+<tr>
+<td><code>spec-check [ISSUE…] [--body-file F]…</code></td>
+<td>check that each issue (or draft body) has non-empty <code>Background / problem</code>, <code>What to fix</code> and <code>Acceptance criteria</code> sections; prints <code>ok</code> or what's missing per issue, exits 1 if any is missing. Headings of any level count, <code>Background</code> or <code>Problem</code> alone too; GitHub's <code>_No response_</code> and HTML comments are not content. See <a href="../../concepts/issue-specs/">Issues say why, what and when</a></td>
 </tr>
 </tbody>
 </table>

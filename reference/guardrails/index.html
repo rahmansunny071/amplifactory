@@ -517,6 +517,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../concepts/issue-specs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Issues say why, what and when
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../concepts/pipeline/" class="md-nav__link">
         
   
@@ -1499,6 +1527,9 @@
   <code>ci.yml</code>, need your approval.</li>
 <li><strong>Least privilege per stage</strong> (Actions mode). Reviewers can't push. The build step refuses design branches that touch
   anything outside <code>.factory/designs/</code>. Per-stage tool allowlists apply.</li>
+<li><strong>Issues say why, what and when</strong> (skill): every issue the factory files or refines has <code>Background / problem</code>,
+  <code>What to fix</code> and <code>Acceptance criteria</code> sections; the issue form asks for them, <code>lanes.py spec-check</code> checks them,
+  and an issue that fails is refined before it's planned (<a href="../../concepts/issue-specs/">details</a>).</li>
 <li><strong>Merge gates</strong> (skill): see <a href="../gates/">Merge gates</a>.</li>
 <li><strong>Protected <code>main</code>.</strong> A ruleset: PRs with approval and code-owner review, <strong>all conversations resolved</strong>, required
   checks, no force push or deletion.</li>
