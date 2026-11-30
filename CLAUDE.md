@@ -86,6 +86,10 @@ names stay as they are.
 - No new dependencies without a plan. The skill scripts are stdlib only, Python 3.9+.
 - Never bump `VERSION` or tag outside a release PR.
 - Never add the labels `factory:design` or `design:approved`.
+- Every issue an agent files or refines here (lessons, improvements, lanes) has `### Background / problem`,
+  `### What to fix` and `### Acceptance criteria` sections with real content
+  (`template/.claude/skills/factory/references/issue-format.md`). Check a draft with
+  `python3 template/.claude/skills/factory/scripts/lanes.py spec-check --body-file <draft>`.
 
 ## The factory
 Work is tracked as GitHub issues grouped in lanes (P0 to P3). Each issue is built on a `local/issue-N`

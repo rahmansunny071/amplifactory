@@ -475,6 +475,14 @@ jobs:
           need .claude/skills/factory/references/gates.md '**Stacked PRs first.**'
           test -f .claude/skills/factory/scripts/lanes.py || { echo "::error::missing lanes.py"; fail=1; }
           python3 .claude/skills/factory/scripts/lanes.py --self-test || fail=1
+          # every issue says why, what and when: the form, the rule, the check before planning
+          for label in 'Background / problem' 'What to fix' 'Acceptance criteria'; do
+            need .github/ISSUE_TEMPLATE/factory-task.yml "label: $label"
+            need .claude/skills/factory/references/issue-format.md "### $label"
+          done
+          need CLAUDE.md '`### Background / problem`, `### What to fix` and `### Acceptance criteria`'
+          need .claude/skills/factory/SKILL.md '**0. Spec check.** Run `lanes.py spec-check N`.'
+          need .claude/skills/factory/scripts/queue.py 'needs spec: refine it first'
           # v0.6.0: docs ship with the code; Documentation tech-debt tracker (#30)
           need CLAUDE.md 'Every code change ships its docs in the same PR'
           need CLAUDE.md 'sub-issues of the "Documentation'

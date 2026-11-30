@@ -41,7 +41,8 @@ it works. This happens once per Mac and once per repo. See [Local CI setup](../g
 
 The orchestrator talks it through with you: goals, constraints, what's out of scope, and how you'll know it works. Then it
 proposes **lanes**: features with a priority (`P0`–`P3`) and dependencies between them. Inside each lane are the
-**ordered issues**. Only the next one or two per lane are written in full; the rest are stubs. You'll see a table
+**ordered issues**. Only the next one or two per lane are written in full; the rest are stubs. Every issue, stub or
+not, says why it exists, what to fix and how it's accepted ([why](../concepts/issue-specs.md)). You'll see a table
 like this:
 
 | Lane | Priority | Issues, in order | Depends on |

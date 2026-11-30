@@ -82,6 +82,7 @@ nav:
       - Overview: index.md
       - Concepts:
           - Lanes and priorities: concepts/lanes.md
+          - Issues say why, what and when: concepts/issue-specs.md
           - The pipeline: concepts/pipeline.md
           - Flag and continue: concepts/flag-and-continue.md
           - Real data: concepts/real-data.md

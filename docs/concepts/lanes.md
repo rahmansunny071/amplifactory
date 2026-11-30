@@ -39,8 +39,9 @@ Every brainstorm names a **main path**: the smallest chain of issues that makes 
 
 ## Rolling-wave detail
 
-Only the **next one or two issues per lane** are written in full. Later ones are stubs (title, one-line goal,
-dependencies) detailed when they come close.
+Only the **next one or two issues per lane** are written in full. Later ones are stubs, detailed when they come
+close. A stub is short but still has the three sections every issue has (background or problem, what to fix,
+acceptance criteria), a few lines each: see [Issues say why, what and when](issue-specs.md).
 
 ## Parallel lanes
 

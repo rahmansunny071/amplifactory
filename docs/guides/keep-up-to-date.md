@@ -93,7 +93,7 @@ In a generated repo, say "file a factory lesson: ...". The **`factory-lesson` sk
 2. Searches open and closed `lesson` issues for a duplicate. An open match gets a comment instead of a new issue. A
    closed match is already fixed: it points to the fixing release and to updating (`copier update` or
    `sync-root-factory`).
-3. Drafts the body (What happened, Fix applied in the generated repo, Template files to change, Options, Takeaway)
+3. Drafts the body (Background / problem with the fix applied in the generated repo, What to fix with the template files and any options, Acceptance criteria, Takeaway; checked with `lanes.py spec-check`)
    and checks it for real data, secrets and private paths, since the issue goes to another repo.
 4. Asks you **once**. If you edit the draft, it re-checks the text and shows the result before filing. It creates
    the issue with the `lesson` label and reports the URL.

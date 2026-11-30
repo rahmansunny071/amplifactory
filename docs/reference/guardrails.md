@@ -13,6 +13,9 @@ description: "What every generated repo enforces, and what the template checks c
   `ci.yml`, need your approval.
 - **Least privilege per stage** (Actions mode). Reviewers can't push. The build step refuses design branches that touch
   anything outside `.factory/designs/`. Per-stage tool allowlists apply.
+- **Issues say why, what and when** (skill): every issue the factory files or refines has `Background / problem`,
+  `What to fix` and `Acceptance criteria` sections; the issue form asks for them, `lanes.py spec-check` checks them,
+  and an issue that fails is refined before it's planned ([details](../concepts/issue-specs.md)).
 - **Merge gates** (skill): see [Merge gates](gates.md).
 - **Protected `main`.** A ruleset: PRs with approval and code-owner review, **all conversations resolved**, required
   checks, no force push or deletion.
