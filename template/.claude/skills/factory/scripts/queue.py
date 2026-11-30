@@ -85,11 +85,12 @@ _SECTION_ALIASES = {
 }
 _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 _EMPTY_FILLERS = re.compile(r"<!--.*?-->|_no response_", re.IGNORECASE | re.DOTALL)
+StrList = list[str]  # an alias, so no type hint ends in a double "]"
 
 
 def missing_sections(body: str | None) -> list[str]:
     """The required sections that `body` lacks or leaves empty, in the canonical order."""
-    found: dict[int, list[str]] = {}
+    found: dict[int, StrList] = {}
     current: int | None = None
     level = 0
     for line in (body or "").splitlines():
